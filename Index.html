@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rose Day - For My Love Aditi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-pink: #9d174d;
+            --medium-pink: #be185d;
+            --soft-pink: #db2777;
+            --light-pink: #fce7f3;
+            --rose-gold: #e8b4b8;
+            --dark-red: #831843;
+            --pure-white: #ffffff;
+            --shadow-color: rgba(157, 23, 77, 0.3);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1f0a1a 0%, #3f1729 50%, #5c2439 100%);
+            color: var(--light-pink);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Dancing Script', cursive;
+            font-weight: 700;
+            color: var(--rose-gold);
+            text-shadow: 0 2px 10px rgba(219, 39, 119, 0.5);
+        }
+
+        section {
+            padding: 100px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Music Toggle */
+        .music-toggle {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            z-index: 1000;
+            background: linear-gradient(135deg, var(--dark-pink), var(--soft-pink));
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 25px var(--shadow-color);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            animation: pulseGlow 3s infinite alternate;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .music-toggle:hover {
+            transform: scale(1.15) rotate(10deg);
+            box-shadow: 0 8px 35px rgba(219, 39, 119, 0.5);
+            animation: none;
+        }
+
+        .music-toggle i {
+            font-size: 26px;
+            color: var(--pure-white);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: radial-gradient(circle at 30% 20%, rgba(157, 23, 77, 0.2) 0%, rgba(31, 10, 26, 0.8) 70%);
+            overflow: hidden;
+        }
+
+        .hero-content {
+            z-index: 10;
+            position: relative;
+            max-width: 900px;
+            padding: 60px 40px;
+            background: linear-gradient(135deg, rgba(157, 23, 77, 0.15) 0%, rgba(190, 24, 93, 0.1) 100%);
+            border-radius: 30px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(219, 39, 119, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            animation: fadeInUp 1.5s ease-out, float 6s ease-in-out infinite;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 25px;
+            background: linear-gradient(to right, var(--rose-gold), var(--light-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        .hero p {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: #fbcfe8;
+            font-weight: 300;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--soft-pink), var(--dark-pink));
+            color: white;
+            padding: 18px 50px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 30px var(--shadow-color);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            letter-spacing: 1px;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(219, 39, 119, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .btn:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--dark-pink), var(--soft-pink));
+            z-index: -1;
+            border-radius: 50px;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.5s ease-out;
+        }
+
+        .btn:hover:after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* Love Timer */
+        .love-timer {
+            margin-top: 50px;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(157, 23, 77, 0.2) 0%, rgba(190, 24, 93, 0.1) 100%);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(219, 39, 119, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 2s ease-out 1s both;
+        }
+
+        .timer-title {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            color: var(--rose-gold);
+            text-align: center;
+        }
+
+        .timer-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .timer-box {
+            text-align: center;
+            padding: 20px 15px;
+            min-width: 110px;
+            background: rgba(157, 23, 77, 0.25);
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(219, 39, 119, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .timer-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(219, 39, 119, 0.3);
+            background: rgba(190, 24, 93, 0.35);
+        }
+
+        .timer-value {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--light-pink);
+            font-family: 'Poppins', sans-serif;
+            text-shadow: 0 0 15px rgba(219, 39, 119, 0.7);
+            margin-bottom: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        .timer-label {
+            font-size: 1.1rem;
+            color: var(--rose-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .timer-date {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 1.2rem;
+            color: #fbcfe8;
+            font-style: italic;
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        .section-header h2 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2:after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 4px;
+            background: linear-gradient(to right, transparent, var(--soft-pink), transparent);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* Love Message Section */
+        .love-message {
+            position: relative;
+            background: radial-gradient(circle at 70% 30%, rgba(157, 23, 77, 0.1) 0%, transparent 50%);
+        }
+
+        .message-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(157, 23, 77, 0.15) 0%, rgba(190, 24, 93, 0.1) 100%);
+            padding: 60px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(219, 39, 119, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .message-container:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 10px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--soft-pink), var(--dark-pink));
+        }
+
+        .message-text {
+            font-size: 1.3rem;
+            line-height: 1.9;
+            color: #fbcfe8;
+        }
+
+        .message-text p {
+            margin-bottom: 30px;
+            text-align: justify;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .message-text p:before {
+            content: '❤';
+            position: absolute;
+            left: -10px;
+            top: 5px;
+            color: var(--soft-pink);
+            font-size: 1.2rem;
+        }
+
+        .highlight {
+            color: var(--rose-gold);
+            font-weight: 500;
+            text-shadow: 0 0 10px rgba(219, 39, 119, 0.5);
+        }
+
+        /* Rose Meanings Section */
+        .rose-meanings {
+            background: radial-gradient(circle at 30% 70%, rgba(157, 23, 77, 0.1) 0%, transparent 50%);
+        }
+
+        .roses-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .rose-card {
+            flex: 1;
+            min-width: 320px;
+            max-width: 370px;
+            background: linear-gradient(135deg, rgba(157, 23, 77, 0.15) 0%, rgba(190, 24, 93, 0.1) 100%);
+            border-radius: 25px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            transition: all 0.5s ease;
+            border: 1px solid rgba(219, 39, 119, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .rose-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 25px 60px rgba(219, 39, 119, 0.2);
+            border-color: rgba(219, 39, 119, 0.4);
+        }
+
+        .rose-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(to right, var(--soft-pink), var(--dark-pink));
+        }
+
+        .rose-icon {
+            font-size: 5rem;
+            margin-bottom: 25px;
+            display: block;
+            transition: all 0.5s ease;
+            filter: drop-shadow(0 0 10px rgba(219, 39, 119, 0.5));
+        }
+
+        .rose-card:hover .rose-icon {
+            transform: scale(1.2) rotate(15deg);
+            animation: pulse 1.5s infinite;
+        }
+
+        .red-rose {
+            color: #f43f5e;
+        }
+
+        .pink-rose {
+            color: #ec4899;
+        }
+
+        .white-rose {
+            color: #fda4af;
+        }
+
+        .rose-card h3 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .rose-card p {
+            color: #fbcfe8;
+            font-size: 1.2rem;
+            line-height: 1.7;
+        }
+
+        /* Why I Love You Section */
+        .why-love {
+            background: radial-gradient(circle at 70% 30%, rgba(157, 23, 77, 0.1) 0%, transparent 50%);
+        }
+
+        .reasons-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 35px;
+        }
+
+        .reason-card {
+            background: linear-gradient(135deg, rgba(157, 23, 77, 0.15) 0%, rgba(190, 24, 93, 0.1) 100%);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(219, 39, 119, 0.2);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(219, 39, 119, 0.2);
+        }
+
+        .reason-card:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(219, 39, 119, 0.1) 0%, rgba(255, 255, 255, 0) 100%);
+            z-index: 0;
+        }
+
+        .reason-card i {
+            font-size: 3rem;
+            color: var(--rose-gold);
+            margin-bottom: 25px;
+            transition: all 0.4s ease;
+            filter: drop-shadow(0 0 10px rgba(219, 39, 119, 0.5));
+        }
+
+        .reason-card:hover i {
+            transform: scale(1.2) rotate(10deg);
+            color: var(--light-pink);
+        }
+
+        .reason-card h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .reason-card p {
+            color: #fbcfe8;
+            position: relative;
+            z-index: 1;
+            line-height: 1.7;
+        }
+
+        /* Promise Section */
+        .promise {
+            text-align: center;
+            background: radial-gradient(circle at 30% 70%, rgba(157, 23, 77, 0.1) 0%, transparent 50%);
+        }
+
+        .promise-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(157, 23, 77, 0.15) 0%, rgba(190, 24, 93, 0.1) 100%);
+            padding: 60px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(219, 39, 119, 0.3);
+            position: relative;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .promise-container:before, .promise-container:after {
+            content: "❤";
+            position: absolute;
+            font-size: 2.5rem;
+            color: var(--soft-pink);
+            animation: heartBeat 1.5s infinite;
+        }
+
+        .promise-container:before {
+            top: 25px;
+            left: 25px;
+        }
+
+        .promise-container:after {
+            bottom: 25px;
+            right: 25px;
+        }
+
+        .promise-text {
+            font-size: 1.4rem;
+            line-height: 1.9;
+            color: #fbcfe8;
+            font-style: italic;
+            text-align: justify;
+        }
+
+        /* Final Love Letter */
+        .love-letter {
+            background: radial-gradient(circle at 70% 30%, rgba(157, 23, 77, 0.1) 0%, transparent 50%);
+        }
+
+        .letter-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(157, 23, 77, 0.15) 0%, rgba(190, 24, 93, 0.1) 100%);
+            padding: 70px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(219, 39, 119, 0.3);
+            position: relative;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .letter-container:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23db2777' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        .letter-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .letter-content p {
+            font-size: 1.3rem;
+            line-height: 1.9;
+            color: #fbcfe8;
+            margin-bottom: 30px;
+            text-align: justify;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 60px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: var(--rose-gold);
+            text-shadow: 0 0 15px rgba(219, 39, 119, 0.7);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(to top, rgba(31, 10, 26, 0.9) 0%, rgba(60, 22, 43, 0.7) 100%);
+            color: var(--light-pink);
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer p {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(219, 39, 119, 0.5), 0 0 20px rgba(219, 39, 119, 0.3); }
+            to { text-shadow: 0 0 20px rgba(219, 39, 119, 0.8), 0 0 30px rgba(219, 39, 119, 0.5), 0 0 40px rgba(219, 39, 119, 0.3); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 5px 25px rgba(219, 39, 119, 0.5); }
+            50% { box-shadow: 0 5px 35px rgba(219, 39, 119, 0.8); }
+        }
+
+        @keyframes floatParticle {
+            0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+            25% { transform: translateY(-20px) translateX(10px) rotate(90deg); }
+            50% { transform: translateY(-40px) translateX(20px) rotate(180deg); }
+            75% { transform: translateY(-20px) translateX(10px) rotate(270deg); }
+        }
+
+        /* Particle Animations */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0;
+            animation: floatParticle linear infinite;
+        }
+
+        .heart-particle {
+            color: var(--soft-pink);
+        }
+
+        .rose-particle {
+            color: var(--rose-gold);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.5rem;
+            }
+            
+            .section-header h2 {
+                font-size: 3.5rem;
+            }
+            
+            .timer-box {
+                min-width: 100px;
+                padding: 20px 10px;
+            }
+            
+            .timer-value {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.3rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2.8rem;
+            }
+            
+            .message-container, .promise-container, .letter-container {
+                padding: 40px 25px;
+            }
+            
+            .timer-container {
+                gap: 15px;
+            }
+            
+            .timer-box {
+                min-width: 85px;
+                padding: 15px 8px;
+            }
+            
+            .timer-value {
+                font-size: 2.2rem;
+            }
+            
+            .reasons-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .roses-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2.5rem;
+            }
+            
+            .btn {
+                padding: 15px 35px;
+                font-size: 1.1rem;
+            }
+            
+            .timer-box {
+                min-width: 70px;
+            }
+            
+            .timer-value {
+                font-size: 1.8rem;
+            }
+            
+            .timer-label {
+                font-size: 0.9rem;
+            }
+            
+            .music-toggle {
+                width: 50px;
+                height: 50px;
+                top: 15px;
+                right: 15px;
+            }
+            
+            .timer-container {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Music Toggle -->
+    <div class="music-toggle" id="musicToggle">
+        <i class="fas fa-music"></i>
+    </div>
+
+    <!-- Particles Container -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1>I LOVE YOU MERE JAAN 🌹</h1>
+            <p>Every rose reminds me of you beautiful, rare, and forever mine.</p>
+            <a href="#love-message" class="btn">For You ❤️</a>
+            
+            <!-- Love Timer -->
+            <div class="love-timer">
+                <h3 class="timer-title">Our Eternal Journey</h3>
+                <div class="timer-container">
+                    <div class="timer-box">
+                        <div class="timer-value" id="years">0</div>
+                        <div class="timer-label">Years</div>
+                    </div>
+                    <div class="timer-box">
+                        <div class="timer-value" id="months">0</div>
+                        <div class="timer-label">Months</div>
+                    </div>
+                    <div class="timer-box">
+                        <div class="timer-value" id="days">0</div>
+                        <div class="timer-label">Days</div>
+                    </div>
+                    <div class="timer-box">
+                        <div class="timer-value" id="hours">0</div>
+                        <div class="timer-label">Hours</div>
+                    </div>
+                    <div class="timer-box">
+                        <div class="timer-value" id="minutes">0</div>
+                        <div class="timer-label">Minutes</div>
+                    </div>
+                    <div class="timer-box">
+                        <div class="timer-value" id="seconds">0</div>
+                        <div class="timer-label">Seconds</div>
+                    </div>
+                </div>
+                <div class="timer-date">
+                    From 10th February 2024 to 10th February 2026
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Love Message Section -->
+    <section class="love-message" id="love-message">
+        <div class="container">
+            <div class="section-header">
+                <h2>A Message From My Heart</h2>
+            </div>
+            <div class="message-container">
+                <div class="message-text">
+                    <p>My dearest love ADITI MY MISS UNIVERSE, as the timer above counts each precious moment of our journey, my heart overflows with gratitude for every second we've shared since that beautiful February day. You are the <span class="highlight">rose that bloomed in the winter of my life</span>, bringing color and warmth to places I never knew could feel so alive.</p>
+                    
+                    <p>Your presence in my life is a constant miracle a beautiful, blooming reality that surpasses even my wildest dreams. I find myself obsessively collecting memories of you: the sound of your laughter, the way your eyes light up when you're passionate about something, the gentle touch of your hand in mine.</p>
+                    
+                    <p>This love we share is not a passive feeling but an active, breathing entity that grows stronger with each passing day. It's in the way I think of you first thing each morning and last thing each night. It's in the way my soul recognizes yours across any distance, any obstacle, any challenge time might bring.</p>
+                    
+                    <p>As we journey toward our second Rose Day together in 2026, I promise you this: my love will only deepen, my commitment will only strengthen, and my devotion will become an unshakable monument to what we share.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rose Meanings Section -->
+    <section class="rose-meanings">
+        <div class="container">
+            <div class="section-header">
+                <h2>The Language of Our Roses</h2>
+            </div>
+            <div class="roses-container">
+                <div class="rose-card">
+                    <span class="rose-icon red-rose"><i class="fas fa-rose"></i></span>
+                    <h3>Red Rose</h3>
+                    <p>Passion & Forever Love. Like the deep crimson of our love: intense, enduring, and eternal. A flame that burns brighter with each passing day on our journey together.</p>
+                </div>
+                <div class="rose-card">
+                    <span class="rose-icon pink-rose"><i class="fas fa-rose"></i></span>
+                    <h3>Pink Rose</h3>
+                    <p>Admiration & Sweetness For the gentle tenderness that colors our days. Your kindness is the sweet nectar that nourishes my soul on this beautiful journey.</p>
+                </div>
+                <div class="rose-card">
+                    <span class="rose-icon white-rose"><i class="fas fa-rose"></i></span>
+                    <h3>White Rose</h3>
+                    <p>Pure Soul Reflecting the sincerity and purity of our connection. A bond untarnished by time, growing purer with each moment that ticks on our timer.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why I Love You Section -->
+    <section class="why-love">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why My Heart Chose You</h2>
+            </div>
+            <div class="reasons-container">
+                <div class="reason-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>You Are My Peace</h3>
+                    <p>In the chaos of life, your presence is my sanctuary. With you, every moment becomes a peaceful haven where my soul can rest. Every time i hug you i feel i have achieved every thing in my life. Every time i hold your hands it make me feel like i am holding my life. You are my peace. You are my life. You are my safest place in this whole world . Wherever i get broke the only thing i need is to rest in your arms to hug you.</p>
+                </div>
+                <div class="reason-card">
+                    <i class="fas fa-home"></i>
+                    <h3>You Are My Home</h3>
+                    <p>Not a place, but a feeling that travels with me. Wherever you are, that's where I belong today, tomorrow, and through all the years on our timer. I feel broke I look for you I feel failed I look for you I feel tired I look for you I feel happy I look for you. In every single moment of my life I look for you. There is no one I need in my life rather then you.</p>
+                </div>
+                <div class="reason-card">
+                    <i class="fas fa-infinity"></i>
+                    <h3>My Eternal Choice</h3>
+                    <p>My soul recognized yours across time itself. In every lifetime, in every universe, I would find you and choose you again without hesitation. If someone asks me the meaning of Love i will show them your picture If someone asks what beauty looks like I will show them your eyes If someone asks me what peaceful music sounds like I will play your voice. Every beautiful things in this world are less beautiful in front of you.</p>
+                </div>
+                <div class="reason-card">
+                    <i class="fas fa-star"></i>
+                    <h3>You Inspire Greatness</h3>
+                    <p>You have inspired me every day every time showing me how a perfect soul looks like how it feels being with a perfect soul. I dont know whether i have been a good Boyfrind but one thing i am sure about I love you the most in this entire world I love you every second every minute every hour every day every moment of my life i always remeber you.</p>
+                </div>
+                <div class="reason-card">
+                    <i class="fas fa-laugh-beam"></i>
+                    <h3>Your Joy Is My Joy</h3>
+                    <p>If i record your laugh it will be my all time fav music which i can listen every second of my life. Seeing you smile and laugh makes me forget all my problems all my tiredness. Making you laugh is my biggest gift. And my biggest achievement is when i am the reason for you happiness your smile your laugh. My heart melts when i see you . My heart skip a beat when i see you smile. I thank my life when i see you laughing with me.</p>
+                </div>
+                <div class="reason-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>My Sacred Vow</h3>
+                    <p>I would move mountains to shield you from pain. Protecting your heart is my most sacred duty, today and for all the days our timer counts. Keeping you away from all of the sadness is my duty. I never want to see tears in your eyes. I just want to see love in your eyes for me. Your eyes are the most precious gift for me.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promise Section -->
+    <section class="promise">
+        <div class="container">
+            <div class="section-header">
+                <h2>My Sacred Promise</h2>
+            </div>
+            <div class="promise-container">
+                <p class="promise-text">
+                    As each second ticks on our journey from 2024 to beyond, I vow to love you with increasing depth and devotion. I promise to be your shelter in every storm, your celebration in every triumph, and your constant in this ever-changing world. I will honor you with every thought, cherish you with every action, and protect the beautiful soul that you are with unwavering commitment. My loyalty is yours completely not just for the days our timer counts, but for all the days that follow, until forever becomes our beautiful, shared reality. This promise grows stronger with each passing moment.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Love Letter -->
+    <section class="love-letter">
+        <div class="container">
+            <div class="section-header">
+                <h2>My Eternal Love Letter</h2>
+            </div>
+            <div class="letter-container">
+                <div class="letter-content">
+                    <p>My Jaan,</p>
+                    
+                    <p>As I watch the timer mark our journey from that first Rose Day in 2024 toward our second in 2026, my heart swells with emotions too profound for mere words. You are the poetry my soul has always longed to write, the melody my heart has always yearned to sing. From our first moment, I knew my life had discovered its missing harmony.</p>
+                    
+                    <p>Each tick of our timer is a precious beat in the symphony of our love a composition of shared laughter that echoes through time, of glances that speak volumes across any distance, of hands that fit together as if sculpted from the same eternal clay. You have explored the hidden chambers of my soul and loved them unconditionally, transforming my vulnerabilities into strengths with your gentle, understanding spirit.</p>
+                    
+                    <p>I treasure the way your entire being illuminates when you share your dreams, the soft cadence of your voice when you whisper my name, the warmth of your presence that transforms any space into a sanctuary. You are my greatest adventure, my most precious treasure, my eternal home.</p>
+                    
+                    <p>As we journey toward February 10, 2026, know this: my love for you expands with each passing moment, growing deeper, stronger, and more eternal. I will spend every second of our timer and every second beyond proving that you are loved beyond measure, protected without question, and cherished beyond the capacity of language to express.</p>
+                    
+                    <p>This heart beats in perfect time with yours. Happy Rose Day, my eternal love.</p>
+                    
+                    <div class="signature">
+                        Forever and Always,<br>
+                        Yours Completely<br>
+                        MY MISS UNIVERSE ADITI, MERE JAAN, MERE RADHA
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Made with infinite love for the most beautiful rose in eternity's garden.</p>
+        <p>Our journey: 10th February 2024 → 10th February 2026 → Forever</p>
+        <p>© 2024-2026 - An Eternal Love Story</p>
+    </footer>
+
+    <!-- Background Audio -->
+    <audio id="backgroundMusic" loop>
+        <!-- Using a direct MP3 link instead of YouTube -->
+        <source src="https://assets.mixkit.co/music/preview/mixkit-serene-view-443.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        // DOM Elements
+        const musicToggle = document.getElementById('musicToggle');
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        const particlesContainer = document.getElementById('particles');
+        const btn = document.querySelector('.btn');
+        
+        // Timer Elements
+        const yearsEl = document.getElementById('years');
+        const monthsEl = document.getElementById('months');
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        
+        // Timer dates: From Feb 10, 2024 to Feb 10, 2026
+        const startDate = new Date('2024-02-10T00:00:00');
+        const endDate = new Date('2026-02-10T00:00:00');
+        
+        // Music Toggle Functionality
+        let isPlaying = false;
+        
+        musicToggle.addEventListener('click', function() {
+            if (isPlaying) {
+                backgroundMusic.pause();
+                musicToggle.innerHTML = '<i class="fas fa-music"></i>';
+                musicToggle.style.background = 'linear-gradient(135deg, var(--dark-pink), var(--soft-pink))';
+            } else {
+                // Try to play music with user interaction
+                backgroundMusic.play().then(() => {
+                    isPlaying = true;
+                    musicToggle.innerHTML = '<i class="fas fa-volume-up"></i>';
+                    musicToggle.style.background = 'linear-gradient(135deg, var(--soft-pink), var(--dark-pink))';
+                }).catch(e => {
+                    console.log("Audio play failed:", e);
+                    // Show a subtle hint to the user
+                    musicToggle.style.animation = 'pulseGlow 0.5s 3';
+                    setTimeout(() => {
+                        // Create a more user-friendly alert
+                        const alertDiv = document.createElement('div');
+                        alertDiv.style.position = 'fixed';
+                        alertDiv.style.top = '50%';
+                        alertDiv.style.left = '50%';
+                        alertDiv.style.transform = 'translate(-50%, -50%)';
+                        alertDiv.style.backgroundColor = 'rgba(157, 23, 77, 0.9)';
+                        alertDiv.style.color = 'white';
+                        alertDiv.style.padding = '20px';
+                        alertDiv.style.borderRadius = '10px';
+                        alertDiv.style.zIndex = '10000';
+                        alertDiv.style.textAlign = 'center';
+                        alertDiv.style.boxShadow = '0 0 20px rgba(0,0,0,0.5)';
+                        alertDiv.innerHTML = `
+                            <p>Please click anywhere on the page first,<br>then click the music button again.</p>
+                            <button style="margin-top: 10px; padding: 8px 15px; background: white; color: #9d174d; border: none; border-radius: 5px; cursor: pointer;">OK</button>
+                        `;
+                        document.body.appendChild(alertDiv);
+                        
+                        alertDiv.querySelector('button').addEventListener('click', function() {
+                            document.body.removeChild(alertDiv);
+                        });
+                    }, 500);
+                });
+            }
+        });
+        
+        // Create enhanced floating particles (more hearts and roses)
+        function createParticles() {
+            const particleCount = 80; // Increased from 30 to 80
+            const particleTypes = ['heart', 'heart', 'heart', 'rose']; // More hearts than roses
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                const type = particleTypes[Math.floor(Math.random() * particleTypes.length)];
+                
+                particle.classList.add('particle');
+                if (type === 'heart') {
+                    particle.classList.add('heart-particle');
+                    particle.innerHTML = '<i class="fas fa-heart"></i>';
+                } else {
+                    particle.classList.add('rose-particle');
+                    particle.innerHTML = '<i class="fas fa-rose"></i>';
+                }
+                
+                // Random properties
+                const size = Math.random() * 25 + 15; // Larger particles
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const duration = Math.random() * 30 + 20; // Longer animations
+                const delay = Math.random() * 10;
+                const opacity = Math.random() * 0.6 + 0.2; // More visible
+                
+                // Apply styles
+                particle.style.fontSize = `${size}px`;
+                particle.style.left = `${left}vw`;
+                particle.style.top = `${top}vh`;
+                particle.style.opacity = opacity;
+                particle.style.animation = `floatParticle ${duration}s ease-in-out ${delay}s infinite`;
+                particle.style.filter = `drop-shadow(0 0 10px rgba(219, 39, 119, ${opacity * 0.7}))`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Update the love timer
+        function updateTimer() {
+            const now = new Date();
+            let totalSeconds;
+            
+            // If we're before the end date, count up from start
+            if (now < endDate) {
+                totalSeconds = Math.floor((now - startDate) / 1000);
+            } else {
+                // If we're past the end date, show full duration
+                totalSeconds = Math.floor((endDate - startDate) / 1000);
+            }
+            
+            // Calculate time components
+            const years = Math.floor(totalSeconds / (365 * 24 * 60 * 60));
+            const remainingSecondsAfterYears = totalSeconds % (365 * 24 * 60 * 60);
+            const months = Math.floor(remainingSecondsAfterYears / (30 * 24 * 60 * 60));
+            const remainingSecondsAfterMonths = remainingSecondsAfterYears % (30 * 24 * 60 * 60);
+            const days = Math.floor(remainingSecondsAfterMonths / (24 * 60 * 60));
+            const remainingSecondsAfterDays = remainingSecondsAfterMonths % (24 * 60 * 60);
+            const hours = Math.floor(remainingSecondsAfterDays / (60 * 60));
+            const remainingSecondsAfterHours = remainingSecondsAfterDays % (60 * 60);
+            const minutes = Math.floor(remainingSecondsAfterHours / 60);
+            const seconds = Math.floor(remainingSecondsAfterHours % 60);
+            
+            // Update display
+            yearsEl.textContent = years.toString().padStart(2, '0');
+            monthsEl.textContent = months.toString().padStart(2, '0');
+            daysEl.textContent = days.toString().padStart(2, '0');
+            hoursEl.textContent = hours.toString().padStart(2, '0');
+            minutesEl.textContent = minutes.toString().padStart(2, '0');
+            secondsEl.textContent = seconds.toString().padStart(2, '0');
+            
+            // Add pulsing animation to seconds
+            secondsEl.style.animation = 'pulse 1s ease-in-out';
+            setTimeout(() => {
+                secondsEl.style.animation = '';
+            }, 1000);
+        }
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 20,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Fade-in animation on scroll
+        function fadeInOnScroll() {
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (sectionTop < windowHeight - 100) {
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }
+            });
+        }
+        
+        // Initialize sections with fade-in style
+        document.querySelectorAll('section').forEach(section => {
+            if (!section.classList.contains('hero')) {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(40px)';
+                section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            }
+        });
+        
+        // Add interactive hover effect to For You button
+        btn.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-5px) scale(1.05)';
+            this.style.boxShadow = '0 15px 40px rgba(219, 39, 119, 0.5)';
+            this.style.letterSpacing = '2px';
+        });
+        
+        btn.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0) scale(1)';
+            this.style.boxShadow = '0 8px 30px var(--shadow-color)';
+            this.style.letterSpacing = '1px';
+        });
+        
+        // Add click effect to timer boxes
+        document.querySelectorAll('.timer-box').forEach(box => {
+            box.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+        });
+        
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            fadeInOnScroll();
+            updateTimer(); // Initialize timer
+            
+            // Update timer every second
+            setInterval(updateTimer, 1000);
+            
+            // Add interactive background music hint
+            document.body.addEventListener('click', function initMusic() {
+                // Remove this event listener after first interaction
+                document.body.removeEventListener('click', initMusic);
+                // Music toggle will work properly now
+            });
+        });
+        
+        window.addEventListener('scroll', fadeInOnScroll);
+        
+        // Add floating effect to hero section
+        setInterval(() => {
+            const heroContent = document.querySelector('.hero-content');
+            if (heroContent) {
+                heroContent.style.animation = 'float 6s ease-in-out infinite';
+            }
+        }, 100);
+    </script>
+</body>
+</html>
